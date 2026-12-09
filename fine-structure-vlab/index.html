@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fine Structure Constant of Hydrogen | Virtual Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <button id="menu-button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="22" width="56" height="34" rx="4" fill="none" stroke="#3a8fc7" stroke-width="4"/>
+        <path d="M26 4h12v14l10 22H16l10-22z" fill="#9ac648"/>
+        <circle cx="32" cy="34" r="5" fill="#fff"/>
+      </svg>
+      <div>
+        <strong>Virtual <span>Lab</span></strong>
+        <small>Atomic Physics Laboratory</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="breadcrumb">
+      <a href="#aim">Physical Sciences</a> &gt;
+      <a href="#aim">Atomic Physics</a> &gt;
+      <a href="#aim">Experiments</a>
+    </div>
+
+    <div class="layout">
+      <nav id="side-menu" aria-label="Experiment sections">
+        <a href="#aim" data-tab="aim">Aim</a>
+        <a href="#theory" data-tab="theory">Theory</a>
+        <a href="#pretest" data-tab="pretest">Pretest</a>
+        <a href="#procedure" data-tab="procedure">Procedure</a>
+        <a href="#simulation" data-tab="simulation">Simulation</a>
+        <a href="#posttest" data-tab="posttest">Posttest</a>
+        <a href="#references" data-tab="references">References</a>
+        <a href="#feedback" data-tab="feedback">Feedback</a>
+      </nav>
+
+      <main>
+        <h1>Fine Structure Constant of Hydrogen</h1>
+
+        <!-- AIM -->
+        <section id="aim">
+          <p>To determine the fine structure constant (α) from the fine structure splitting of the hydrogen Hα spectral line (656.28 nm) using a Fabry–Pérot etalon.</p>
+          <h3>Learning outcomes</h3>
+          <ul>
+            <li>Explain why the n = 2 level of hydrogen splits into two levels (j = 1/2 and j = 3/2).</li>
+            <li>Convert Fabry–Pérot ring positions into a wavelength splitting Δλ.</li>
+            <li>Calculate α and its uncertainty, and see how Doppler broadening limits the result.</li>
+          </ul>
+        </section>
+
+        <!-- THEORY -->
+        <section id="theory" hidden>
+          <h3>1. Bohr energy levels</h3>
+          <p>In the Bohr model the energy depends only on n. Ry = 13.6057 eV is the Rydberg energy.</p>
+          <div class="formula">E<sub>n</sub> = − Ry / n²</div>
+
+          <h3>2. Fine structure</h3>
+          <p>The relativistic motion of the electron and the spin–orbit interaction shift each level by an amount that depends on the total angular momentum j. To first order the energy is</p>
+          <div class="formula">E<sub>nj</sub> = − (Ry / n²) [ 1 + (α² / n²) ( n / (j + ½) − ¾ ) ]</div>
+          <p>For n = 2 the levels j = 3/2 and j = 1/2 differ by</p>
+          <div class="formula">ΔE = α² Ry / 16 &nbsp;&nbsp;⇒&nbsp;&nbsp; α = 4 √(ΔE / Ry)</div>
+          <p>This is about 4.5 × 10⁻⁵ eV (10.9 GHz). Hα is the n = 3 → 2 transition, so the line splits into a close doublet separated by</p>
+          <div class="formula">Δλ = λ² ΔE / (h c) ≈ 16 pm at λ = 656.28 nm</div>
+
+          <h3>3. Fabry–Pérot etalon</h3>
+          <p>Two parallel mirrors a distance d apart transmit light when 2d cosθ = mλ. With a lens of focal length f, r² is almost linear in the ring number p, and the spacing between neighbouring rings is</p>
+          <div class="formula">Δ = r<sub>p</sub>² − r<sub>p−1</sub>² = f² λ / d</div>
+          <p>Two wavelengths that differ by Δλ give two ring systems shifted by δ (in r²). The free spectral range is FSR = λ² / 2d, so</p>
+          <div class="formula">Δλ = ( δ / Δ ) × λ² / (2d)</div>
+
+          <h3>4. Limits of the measurement</h3>
+          <p>The lines are broadened by the Doppler effect. The width is about 0.47 pm × √(T/M), with M in atomic mass units. A hot discharge (1000 K) gives about 15 pm, which is comparable to the splitting. Cooling the gas, or choosing a suitable etalon gap, makes the two rings easier to separate. This model ignores the Lamb shift and hyperfine structure.</p>
+        </section>
+
+        <!-- PRETEST -->
+        <section id="pretest" hidden>
+          <p>Answer these questions before starting the experiment.</p>
+          <div id="pretest-quiz"></div>
+        </section>
+
+        <!-- PROCEDURE -->
+        <section id="procedure" hidden>
+          <h3>Apparatus (virtual)</h3>
+          <p>Hydrogen discharge lamp with temperature control, Hα interference filter, Fabry–Pérot etalon (gap 3, 5 or 8 mm), focusing lens (f = 200 mm) and a camera.</p>
+
+          <h3>Steps</h3>
+          <ol>
+            <li>Open the <b>Simulation</b> tab and press <b>Lamp ON</b>.</li>
+            <li>Set <b>Filter</b> to "Hα 656 nm". With no filter, the other Balmer lines overlap and the rings are smeared.</li>
+            <li>Choose a <b>gas temperature</b> and an <b>etalon gap</b>. Note how the line width and ring spacing change.</li>
+            <li>Press <b>Take reading</b>. The program measures the ring spacing Δ and the shift δ (both in mm² of r²) from the graph and adds a row to the table.</li>
+            <li>Repeat for at least 8 readings. Each reading contains some camera noise.</li>
+            <li>Press <b>Calculate α</b> and compare your 1/α with the accepted value 137.036.</li>
+            <li>Repeat at another temperature or etalon gap and compare the uncertainties.</li>
+          </ol>
+
+          <h3>Formulas used</h3>
+          <div class="formula">Δλ = (δ/Δ) · λ²/2d &nbsp;|&nbsp; ΔE = hcΔλ/λ² &nbsp;|&nbsp; α = 4√(ΔE/Ry)</div>
+          <p>Constants: hc = 1239.842 eV·nm, Ry = 13.6057 eV, λ = 656.279 nm.</p>
+        </section>
+
+        <!-- SIMULATION -->
+        <section id="simulation" hidden>
+          <div class="sim-layout">
+            <div class="controls">
+              <button class="btn orange" id="lamp-button">Lamp OFF</button>
+
+              <label for="filter-select">Filter</label>
+              <select id="filter-select">
+                <option value="none">None</option>
+                <option value="halpha">Hα 656 nm</option>
+              </select>
+
+              <label for="temp-select">Gas temperature</label>
+              <select id="temp-select">
+                <option value="1000">1000 K (hot discharge)</option>
+                <option value="300">300 K</option>
+                <option value="77">77 K (liquid nitrogen)</option>
+              </select>
+
+              <label for="gap-select">Etalon gap d</label>
+              <select id="gap-select">
+                <option value="3">3 mm</option>
+                <option value="5" selected>5 mm</option>
+                <option value="8">8 mm</option>
+              </select>
+
+              <p class="message" id="message"></p>
+              <button class="btn" id="take-button">Take reading</button>
+              <button class="btn outline" id="reset-button">Reset</button>
+            </div>
+
+            <div>
+              <canvas id="rings" width="280" height="280" aria-label="Fabry-Perot ring pattern"></canvas>
+              <canvas id="graph" width="560" height="200" aria-label="Intensity against r squared"></canvas>
+              <p class="note">Graph: intensity against r² (mm²). With the Hα filter selected, δ and Δ are marked on the first ring.</p>
+            </div>
+          </div>
+
+          <h3>Observations</h3>
+          <div class="table-wrap">
+            <table id="readings-table">
+              <thead>
+                <tr><th>No.</th><th>Δ (mm²)</th><th>δ (mm²)</th><th>δ / Δ</th><th>Δλ (pm)</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <button class="btn orange" id="calc-button">Calculate α</button>
+          <div class="results" id="results"></div>
+        </section>
+
+        <!-- POSTTEST -->
+        <section id="posttest" hidden>
+          <p>Test what you have learned from the experiment.</p>
+          <div id="posttest-quiz"></div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section id="references" hidden>
+          <ol>
+            <li>D. J. Griffiths and D. F. Schroeter, <i>Introduction to Quantum Mechanics</i>, 3rd ed., Cambridge University Press.</li>
+            <li>W. Demtröder, <i>Atoms, Molecules and Photons</i>, Springer.</li>
+            <li>A. C. Melissinos and J. Napolitano, <i>Experiments in Modern Physics</i>, Academic Press.</li>
+            <li>R. Eisberg and R. Resnick, <i>Quantum Physics of Atoms, Molecules, Solids, Nuclei and Particles</i>, Wiley.</li>
+            <li>E. Hecht, <i>Optics</i>, Pearson (Fabry–Pérot interferometer).</li>
+            <li>NIST Atomic Spectra Database and CODATA values of the fundamental constants (physics.nist.gov).</li>
+          </ol>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedback" hidden>
+          <p>Tell us how this virtual lab can be improved.</p>
+          <div class="feedback-form">
+            <label for="fb-name">Name</label>
+            <input type="text" id="fb-name">
+
+            <label for="fb-rating">Rating</label>
+            <select id="fb-rating">
+              <option>5 – Excellent</option>
+              <option>4 – Good</option>
+              <option>3 – Average</option>
+              <option>2 – Poor</option>
+              <option>1 – Very poor</option>
+            </select>
+
+            <label for="fb-comments">Comments</label>
+            <textarea id="fb-comments" rows="5"></textarea>
+
+            <button class="btn orange" id="fb-send">Submit</button>
+            <p id="fb-thanks"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/quiz.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
