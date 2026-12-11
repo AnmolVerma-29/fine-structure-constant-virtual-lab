@@ -1,13 +1,1081 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<!-- Add CSS at the head of HTML file -->
-    <link rel="stylesheet" href="./css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fine Structure Constant of Hydrogen | Virtual Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* Colours */
+:root {
+  --blue: #3a8fc7;
+  --navy: #3d5a80;
+  --orange: #f26b00;
+  --border: #e3e6ea;
+  --light: #f5f8fb;
+  --green: #1f8a4c;
+  --red: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Raleway, "Segoe UI", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #1c1c1c;
+  background: #fff;
+}
+
+/* ---------- Header ---------- */
+header {
+  display: flex;
+  align-items: center;
+  height: 104px;
+  border-bottom: 10px solid var(--orange);
+}
+
+#menu-button {
+  width: 88px;
+  height: 94px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: #fafafa;
+  cursor: pointer;
+}
+
+#menu-button span {
+  width: 32px;
+  height: 3px;
+  background: #666;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 40px;
+}
+
+.logo strong {
+  display: block;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--blue);
+}
+
+.logo strong span {
+  color: #9ac648;
+  font-weight: 400;
+}
+
+.logo small {
+  display: block;
+  margin-top: 6px;
+  padding-top: 3px;
+  border-top: 2px solid var(--blue);
+  font-size: 11px;
+  color: #555;
+}
+
+/* ---------- Page layout ---------- */
+.page {
+  padding: 0 20px;
+}
+
+.breadcrumb {
+  padding-top: 30px;
+  font-size: 30px;
+  color: var(--blue);
+}
+
+.breadcrumb a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.layout {
+  display: flex;
+  margin-top: 32px;
+  min-height: 60vh;
+}
+
+nav {
+  width: 194px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+}
+
+nav a {
+  display: block;
+  padding: 10px 0 10px 29px;
+  margin-bottom: 6px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--orange);
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 20px 60px 60px;
+}
+
+h1 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--blue);
+}
+
+section {
+  padding-top: 22px;
+}
+
+h3 {
+  margin: 26px 0 8px;
+  font-size: 21px;
+  color: var(--navy);
+}
+
+p, li {
+  max-width: 80ch;
+}
+
+.formula {
+  margin: 12px 0;
+  padding: 10px 16px;
+  background: var(--light);
+  border-left: 4px solid var(--blue);
+  font-size: 18px;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+/* ---------- Buttons and form fields ---------- */
+.btn {
+  margin: 4px 6px 4px 0;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  font: 600 15px Raleway, sans-serif;
+  cursor: pointer;
+}
+
+.btn.orange {
+  background: var(--orange);
+}
+
+.btn.outline {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--navy);
+}
+
+label {
+  display: block;
+  margin: 10px 0 3px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+select,
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #bcc6d0;
+  border-radius: 4px;
+  background: #fff;
+  font: 500 15px Raleway, sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.feedback-form {
+  max-width: 520px;
+}
+
+#fb-thanks {
+  color: var(--green);
+}
+
+/* ---------- Quiz ---------- */
+.question {
+  max-width: 760px;
+  margin: 14px 0;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.question label {
+  margin: 0;
+  padding: 3px 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+}
+
+.feedback {
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.feedback.correct { color: var(--green); }
+.feedback.wrong { color: var(--red); }
+
+.score {
+  margin-left: 10px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- Simulation ---------- */
+.sim-layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.controls {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--light);
+}
+
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #000;
+}
+
+#rings {
+  width: 280px;
+}
+
+#graph {
+  width: 560px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 6px 0;
+  font-size: 14px;
+  color: var(--red);
+}
+
+.note {
+  font-size: 14px;
+  color: #556;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  max-width: 760px;
+  margin: 10px 0;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th, td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+th {
+  background: var(--light);
+  color: var(--navy);
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.result-box {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.result-box span {
+  display: block;
+  font-size: 12px;
+  color: #667;
+}
+
+.result-box b {
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.result-box.main b {
+  color: var(--orange);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  header { height: 80px; }
+  #menu-button { width: 64px; height: 70px; }
+  .logo { padding-left: 16px; }
+  .logo strong { font-size: 24px; }
+  .breadcrumb { font-size: 19px; }
+
+  nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    z-index: 5;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  nav.open { display: block; }
+
+  main { padding-left: 14px; padding-right: 14px; }
+  h1 { font-size: 24px; }
+  .sim-layout { grid-template-columns: 1fr; }
+}
+  </style>
 </head>
 <body>
-		<!-- Your code goes here-->
 
-	<!-- Add JS at the bottom of HTML file --> 
-        <script src="./js/main.js"></script>
+  <header>
+    <button id="menu-button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="logo">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="4" y="22" width="56" height="34" rx="4" fill="none" stroke="#3a8fc7" stroke-width="4"/>
+        <path d="M26 4h12v14l10 22H16l10-22z" fill="#9ac648"/>
+        <circle cx="32" cy="34" r="5" fill="#fff"/>
+      </svg>
+      <div>
+        <strong>Virtual <span>Lab</span></strong>
+        <small>Atomic Physics Laboratory</small>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <div class="breadcrumb">
+      <a href="#aim">Physical Sciences</a> &gt;
+      <a href="#aim">Atomic Physics</a> &gt;
+      <a href="#aim">Experiments</a>
+    </div>
+
+    <div class="layout">
+      <nav id="side-menu" aria-label="Experiment sections">
+        <a href="#aim" data-tab="aim">Aim</a>
+        <a href="#theory" data-tab="theory">Theory</a>
+        <a href="#pretest" data-tab="pretest">Pretest</a>
+        <a href="#procedure" data-tab="procedure">Procedure</a>
+        <a href="#simulation" data-tab="simulation">Simulation</a>
+        <a href="#posttest" data-tab="posttest">Posttest</a>
+        <a href="#references" data-tab="references">References</a>
+        <a href="#feedback" data-tab="feedback">Feedback</a>
+      </nav>
+
+      <main>
+        <h1>Fine Structure Constant of Hydrogen</h1>
+
+        <!-- AIM -->
+        <section id="aim">
+          <p>To determine the fine structure constant (α) from the fine structure splitting of the hydrogen Hα spectral line (656.28 nm) using a Fabry–Pérot etalon.</p>
+          <h3>Learning outcomes</h3>
+          <ul>
+            <li>Explain why the n = 2 level of hydrogen splits into two levels (j = 1/2 and j = 3/2).</li>
+            <li>Convert Fabry–Pérot ring positions into a wavelength splitting Δλ.</li>
+            <li>Calculate α and its uncertainty, and see how Doppler broadening limits the result.</li>
+          </ul>
+        </section>
+
+        <!-- THEORY -->
+        <section id="theory" hidden>
+          <h3>1. Bohr energy levels</h3>
+          <p>In the Bohr model the energy depends only on n. Ry = 13.6057 eV is the Rydberg energy.</p>
+          <div class="formula">E<sub>n</sub> = − Ry / n²</div>
+
+          <h3>2. Fine structure</h3>
+          <p>The relativistic motion of the electron and the spin–orbit interaction shift each level by an amount that depends on the total angular momentum j. To first order the energy is</p>
+          <div class="formula">E<sub>nj</sub> = − (Ry / n²) [ 1 + (α² / n²) ( n / (j + ½) − ¾ ) ]</div>
+          <p>For n = 2 the levels j = 3/2 and j = 1/2 differ by</p>
+          <div class="formula">ΔE = α² Ry / 16 &nbsp;&nbsp;⇒&nbsp;&nbsp; α = 4 √(ΔE / Ry)</div>
+          <p>This is about 4.5 × 10⁻⁵ eV (10.9 GHz). Hα is the n = 3 → 2 transition, so the line splits into a close doublet separated by</p>
+          <div class="formula">Δλ = λ² ΔE / (h c) ≈ 16 pm at λ = 656.28 nm</div>
+
+          <h3>3. Fabry–Pérot etalon</h3>
+          <p>Two parallel mirrors a distance d apart transmit light when 2d cosθ = mλ. With a lens of focal length f, r² is almost linear in the ring number p, and the spacing between neighbouring rings is</p>
+          <div class="formula">Δ = r<sub>p</sub>² − r<sub>p−1</sub>² = f² λ / d</div>
+          <p>Two wavelengths that differ by Δλ give two ring systems shifted by δ (in r²). The free spectral range is FSR = λ² / 2d, so</p>
+          <div class="formula">Δλ = ( δ / Δ ) × λ² / (2d)</div>
+
+          <h3>4. Limits of the measurement</h3>
+          <p>The lines are broadened by the Doppler effect. The width is about 0.47 pm × √(T/M), with M in atomic mass units. A hot discharge (1000 K) gives about 15 pm, which is comparable to the splitting. Cooling the gas, or choosing a suitable etalon gap, makes the two rings easier to separate. This model ignores the Lamb shift and hyperfine structure.</p>
+        </section>
+
+        <!-- PRETEST -->
+        <section id="pretest" hidden>
+          <p>Answer these questions before starting the experiment.</p>
+          <div id="pretest-quiz"></div>
+        </section>
+
+        <!-- PROCEDURE -->
+        <section id="procedure" hidden>
+          <h3>Apparatus (virtual)</h3>
+          <p>Hydrogen discharge lamp with temperature control, Hα interference filter, Fabry–Pérot etalon (gap 3, 5 or 8 mm), focusing lens (f = 200 mm) and a camera.</p>
+
+          <h3>Steps</h3>
+          <ol>
+            <li>Open the <b>Simulation</b> tab and press <b>Lamp ON</b>.</li>
+            <li>Set <b>Filter</b> to "Hα 656 nm". With no filter, the other Balmer lines overlap and the rings are smeared.</li>
+            <li>Choose a <b>gas temperature</b> and an <b>etalon gap</b>. Note how the line width and ring spacing change.</li>
+            <li>Press <b>Take reading</b>. The program measures the ring spacing Δ and the shift δ (both in mm² of r²) from the graph and adds a row to the table.</li>
+            <li>Repeat for at least 8 readings. Each reading contains some camera noise.</li>
+            <li>Press <b>Calculate α</b> and compare your 1/α with the accepted value 137.036.</li>
+            <li>Repeat at another temperature or etalon gap and compare the uncertainties.</li>
+          </ol>
+
+          <h3>Formulas used</h3>
+          <div class="formula">Δλ = (δ/Δ) · λ²/2d &nbsp;|&nbsp; ΔE = hcΔλ/λ² &nbsp;|&nbsp; α = 4√(ΔE/Ry)</div>
+          <p>Constants: hc = 1239.842 eV·nm, Ry = 13.6057 eV, λ = 656.279 nm.</p>
+        </section>
+
+        <!-- SIMULATION -->
+        <section id="simulation" hidden>
+          <div class="sim-layout">
+            <div class="controls">
+              <button class="btn orange" id="lamp-button">Lamp OFF</button>
+
+              <label for="filter-select">Filter</label>
+              <select id="filter-select">
+                <option value="none">None</option>
+                <option value="halpha">Hα 656 nm</option>
+              </select>
+
+              <label for="temp-select">Gas temperature</label>
+              <select id="temp-select">
+                <option value="1000">1000 K (hot discharge)</option>
+                <option value="300">300 K</option>
+                <option value="77">77 K (liquid nitrogen)</option>
+              </select>
+
+              <label for="gap-select">Etalon gap d</label>
+              <select id="gap-select">
+                <option value="3">3 mm</option>
+                <option value="5" selected>5 mm</option>
+                <option value="8">8 mm</option>
+              </select>
+
+              <p class="message" id="message"></p>
+              <button class="btn" id="take-button">Take reading</button>
+              <button class="btn outline" id="reset-button">Reset</button>
+            </div>
+
+            <div>
+              <canvas id="rings" width="280" height="280" aria-label="Fabry-Perot ring pattern"></canvas>
+              <canvas id="graph" width="560" height="200" aria-label="Intensity against r squared"></canvas>
+              <p class="note">Graph: intensity against r² (mm²). With the Hα filter selected, δ and Δ are marked on the first ring.</p>
+            </div>
+          </div>
+
+          <h3>Observations</h3>
+          <div class="table-wrap">
+            <table id="readings-table">
+              <thead>
+                <tr><th>No.</th><th>Δ (mm²)</th><th>δ (mm²)</th><th>δ / Δ</th><th>Δλ (pm)</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <button class="btn orange" id="calc-button">Calculate α</button>
+          <div class="results" id="results"></div>
+        </section>
+
+        <!-- POSTTEST -->
+        <section id="posttest" hidden>
+          <p>Test what you have learned from the experiment.</p>
+          <div id="posttest-quiz"></div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section id="references" hidden>
+          <ol>
+            <li>D. J. Griffiths and D. F. Schroeter, <i>Introduction to Quantum Mechanics</i>, 3rd ed., Cambridge University Press.</li>
+            <li>W. Demtröder, <i>Atoms, Molecules and Photons</i>, Springer.</li>
+            <li>A. C. Melissinos and J. Napolitano, <i>Experiments in Modern Physics</i>, Academic Press.</li>
+            <li>R. Eisberg and R. Resnick, <i>Quantum Physics of Atoms, Molecules, Solids, Nuclei and Particles</i>, Wiley.</li>
+            <li>E. Hecht, <i>Optics</i>, Pearson (Fabry–Pérot interferometer).</li>
+            <li>NIST Atomic Spectra Database and CODATA values of the fundamental constants (physics.nist.gov).</li>
+          </ol>
+        </section>
+
+        <!-- FEEDBACK -->
+        <section id="feedback" hidden>
+          <p>Tell us how this virtual lab can be improved.</p>
+          <div class="feedback-form">
+            <label for="fb-name">Name</label>
+            <input type="text" id="fb-name">
+
+            <label for="fb-rating">Rating</label>
+            <select id="fb-rating">
+              <option>5 – Excellent</option>
+              <option>4 – Good</option>
+              <option>3 – Average</option>
+              <option>2 – Poor</option>
+              <option>1 – Very poor</option>
+            </select>
+
+            <label for="fb-comments">Comments</label>
+            <textarea id="fb-comments" rows="5"></textarea>
+
+            <button class="btn orange" id="fb-send">Submit</button>
+            <p id="fb-thanks"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+// Questions for the pretest and posttest.
+// "answer" is the index of the correct option.
+
+const pretestQuestions = [
+  {
+    text: 'The approximate value of the fine structure constant α is',
+    options: ['1/37', '1/137', '1/237', '1/1370'],
+    answer: 1,
+    explanation: 'α ≈ 1/137.036.'
+  },
+  {
+    text: 'Fine structure in hydrogen arises mainly from',
+    options: [
+      'Relativistic motion and spin–orbit coupling',
+      'Nuclear spin only',
+      'An external magnetic field',
+      'Collisions between atoms'
+    ],
+    answer: 0,
+    explanation: 'These effects make the energy depend on j as well as n.'
+  },
+  {
+    text: 'The Hα line has a wavelength of about',
+    options: ['434 nm', '486 nm', '656 nm', '1875 nm'],
+    answer: 2,
+    explanation: 'Hα is the n = 3 → 2 transition at 656.28 nm.'
+  },
+  {
+    text: 'The fine structure splitting is proportional to',
+    options: ['α', 'α²', '1/α', 'α³'],
+    answer: 1,
+    explanation: 'ΔE ∝ α² Ry.'
+  },
+  {
+    text: 'Which instrument can resolve a splitting of about 16 pm?',
+    options: ['A prism', 'A simple lens', 'A Fabry–Pérot etalon', 'A colour filter'],
+    answer: 2,
+    explanation: 'The etalon turns tiny wavelength differences into measurable ring shifts.'
+  }
+];
+
+const posttestQuestions = [
+  {
+    text: 'For n = 2 the splitting between j = 3/2 and j = 1/2 is',
+    options: ['α² Ry / 16', 'α Ry / 4', 'α² Ry', 'Ry / n²'],
+    answer: 0,
+    explanation: 'ΔE = α² Ry / n⁴, and n = 2.'
+  },
+  {
+    text: 'Cooling the discharge gas mainly reduces',
+    options: ['Doppler broadening', 'The Rydberg constant', 'The etalon gap', 'The speed of light'],
+    answer: 0,
+    explanation: 'The Doppler width scales as √T.'
+  },
+  {
+    text: 'Increasing the etalon gap d makes the free spectral range',
+    options: ['larger', 'smaller', 'unchanged', 'infinite'],
+    answer: 1,
+    explanation: 'FSR = λ² / 2d.'
+  },
+  {
+    text: 'Without the Hα filter the rings are smeared because',
+    options: ['the lens is dirty', 'other Balmer lines overlap', 'the etalon heats up', 'α changes'],
+    answer: 1,
+    explanation: 'Hβ and Hγ produce their own ring systems.'
+  },
+  {
+    text: 'If ΔE = 4.5 × 10⁻⁵ eV, then α = 4√(ΔE/Ry) is about',
+    options: ['1/37', '1/137', '1/537', '1/1037'],
+    answer: 1,
+    explanation: '4√(4.5 × 10⁻⁵ / 13.6) ≈ 7.3 × 10⁻³ ≈ 1/137.'
+  }
+];
+
+// Builds a quiz inside the element with the given id.
+function buildQuiz(containerId, questions) {
+  const container = document.getElementById(containerId);
+  let html = '';
+
+  questions.forEach(function (q, i) {
+    html += '<div class="question">';
+    html += '<p><b>Q' + (i + 1) + '.</b> ' + q.text + '</p>';
+    q.options.forEach(function (option, j) {
+      html += '<label><input type="radio" name="' + containerId + i + '" value="' + j + '"> ' + option + '</label>';
+    });
+    html += '<div class="feedback" id="' + containerId + '-fb' + i + '"></div>';
+    html += '</div>';
+  });
+
+  html += '<button class="btn" id="' + containerId + '-submit">Submit</button>';
+  html += '<span class="score" id="' + containerId + '-score"></span>';
+  container.innerHTML = html;
+
+  document.getElementById(containerId + '-submit').addEventListener('click', function () {
+    let score = 0;
+
+    questions.forEach(function (q, i) {
+      const chosen = container.querySelector('input[name="' + containerId + i + '"]:checked');
+      const feedback = document.getElementById(containerId + '-fb' + i);
+      const isCorrect = chosen !== null && Number(chosen.value) === q.answer;
+
+      if (isCorrect) score++;
+      feedback.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+      feedback.textContent = (isCorrect ? 'Correct. ' : 'Not quite. ') + q.explanation;
+    });
+
+    document.getElementById(containerId + '-score').textContent = 'Score: ' + score + ' / ' + questions.length;
+  });
+}
+
+buildQuiz('pretest-quiz', pretestQuestions);
+buildQuiz('posttest-quiz', posttestQuestions);       combine all code so that give me a single index.html file ,make sure no output would change,i want exactly same code
+  </script>
+  <script>
+// Simulation of the Fabry-Perot rings for the hydrogen H-alpha line.
+
+// Constants
+const HC = 1239.84198;                  // eV nm
+const RYDBERG = 13.605693;              // eV
+const ALPHA_ACCEPTED = 1 / 137.035999;
+const WAVELENGTH = 656.279;             // nm, H-alpha
+const FOCAL_LENGTH = 200;               // mm, lens in front of the camera
+const MAX_RADIUS = 8;                   // mm, size of the camera sensor (half width)
+
+// The real splitting (in pm) that the "experiment" is built on.
+// Delta E = alpha^2 * Ry / 16 for n = 2, then converted to a wavelength.
+const TRUE_SPLITTING = 1000 * WAVELENGTH * WAVELENGTH * (ALPHA_ACCEPTED * ALPHA_ACCEPTED * RYDBERG / 16) / HC;
+
+// Page elements
+const lampButton = document.getElementById('lamp-button');
+const filterSelect = document.getElementById('filter-select');
+const tempSelect = document.getElementById('temp-select');
+const gapSelect = document.getElementById('gap-select');
+const messageBox = document.getElementById('message');
+const ringsCanvas = document.getElementById('rings');
+const graphCanvas = document.getElementById('graph');
+
+let lampOn = false;
+let readings = [];
+
+
+// Describes one spectral line as seen through the etalon.
+// split is the fine structure splitting in pm (0 for no splitting).
+function makeLine(wavelength, color, brightness, split) {
+  const gap = Number(gapSelect.value);          // mm
+  const temperature = Number(tempSelect.value); // K
+
+  // free spectral range in pm
+  const fsr = (wavelength * wavelength) / (2 * gap * 1e6) * 1000;
+
+  // Doppler width and instrument width (finesse 25) add in quadrature
+  const dopplerWidth = 0.4699 * (wavelength / 656.28) * Math.sqrt(temperature / 1.008);
+  const instrumentWidth = fsr / 25;
+  const width = Math.sqrt(dopplerWidth * dopplerWidth + instrumentWidth * instrumentWidth);
+
+  // position of each component inside one ring order (0 to 1)
+  const components = [{ position: 0.15, weight: 1 }];
+  if (split > 0) {
+    components.push({ position: 0.15 + split / fsr, weight: 0.5 });
+  }
+
+  return {
+    color: color,
+    brightness: brightness,
+    fsr: fsr,
+    width: width,
+    sigma: width / fsr / 2.355,
+    // distance between neighbouring rings in r^2 (mm^2)
+    spacing: FOCAL_LENGTH * FOCAL_LENGTH * wavelength * 1e-6 / gap,
+    components: components
+  };
+}
+
+// Lines that reach the camera. Without the filter, two other Balmer lines come through too.
+function getLines() {
+  const lines = [makeLine(WAVELENGTH, [255, 70, 50], 1, TRUE_SPLITTING)];
+
+  if (filterSelect.value === 'none') {
+    lines.push(makeLine(486.133, [60, 200, 255], 0.8, 0));
+    lines.push(makeLine(434.047, [150, 90, 255], 0.6, 0));
+  }
+  return lines;
+}
+
+// Brightness of one line at a given r^2.
+function intensity(line, r2) {
+  const phase = (r2 / line.spacing) % 1;
+  let total = 0;
+
+  line.components.forEach(function (c) {
+    let diff = phase - c.position;
+    diff = diff - Math.round(diff);   // wrap around to the nearest ring
+    total += c.weight * Math.exp(-(diff * diff) / (2 * line.sigma * line.sigma));
+  });
+
+  return total * line.brightness;
+}
+
+
+function drawRings(lines) {
+  const ctx = ringsCanvas.getContext('2d');
+  const size = ringsCanvas.width;
+  const image = ctx.createImageData(size, size);
+  const pixels = image.data;
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = (x + 0.5) / size * 2 - 1;
+      const dy = (y + 0.5) / size * 2 - 1;
+      const radius = MAX_RADIUS * Math.sqrt(dx * dx + dy * dy);
+      let red = 0, green = 0, blue = 0;
+
+      if (lampOn && radius < MAX_RADIUS) {
+        lines.forEach(function (line) {
+          const value = intensity(line, radius * radius);
+          red += value * line.color[0];
+          green += value * line.color[1];
+          blue += value * line.color[2];
+        });
+      }
+
+      const i = (y * size + x) * 4;
+      pixels[i] = Math.min(255, red);
+      pixels[i + 1] = Math.min(255, green);
+      pixels[i + 2] = Math.min(255, blue);
+      pixels[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+}
+
+
+function drawGraph(lines) {
+  const ctx = graphCanvas.getContext('2d');
+  const width = graphCanvas.width;
+  const height = graphCanvas.height;
+  const left = 44, right = width - 14, top = 14, bottom = height - 34;
+  const maxR2 = MAX_RADIUS * MAX_RADIUS;
+
+  // convert r^2 to an x position on the canvas
+  function toX(r2) {
+    return left + (r2 / maxR2) * (right - left);
+  }
+
+  // background and axes
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, width, height);
+  ctx.strokeStyle = '#889';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(left, top);
+  ctx.lineTo(left, bottom);
+  ctx.lineTo(right, bottom);
+  ctx.stroke();
+
+  ctx.fillStyle = '#556';
+  ctx.font = '12px Raleway, sans-serif';
+  ctx.textAlign = 'center';
+  for (let r2 = 0; r2 <= maxR2; r2 += 16) {
+    ctx.fillText(r2, toX(r2), bottom + 16);
+  }
+  ctx.fillText('r² (mm²)', (left + right) / 2, height - 4);
+  ctx.save();
+  ctx.translate(12, (top + bottom) / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText('Intensity', 0, 0);
+  ctx.restore();
+
+  if (!lampOn) return;
+
+  // intensity curve
+  ctx.strokeStyle = '#d33';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  for (let px = 0; px <= right - left; px++) {
+    const r2 = (px / (right - left)) * maxR2;
+    let total = 0;
+    lines.forEach(function (line) {
+      total += intensity(line, r2);
+    });
+    total = Math.min(total, 1.4) / 1.4;
+
+    const y = bottom - total * (bottom - top - 10);
+    if (px === 0) {
+      ctx.moveTo(left + px, y);
+    } else {
+      ctx.lineTo(left + px, y);
+    }
+  }
+  ctx.stroke();
+
+  // mark delta and Delta on the first ring (only when the H-alpha line is isolated)
+  if (filterSelect.value === 'halpha') {
+    const line = lines[0];
+    const firstPeak = 1.15 * line.spacing;
+    const shifted = firstPeak + (TRUE_SPLITTING / line.fsr) * line.spacing;
+    const nextPeak = 2.15 * line.spacing;
+
+    ctx.setLineDash([4, 3]);
+    ctx.strokeStyle = '#36c';
+    [firstPeak, shifted, nextPeak].forEach(function (r2) {
+      ctx.beginPath();
+      ctx.moveTo(toX(r2), top + 16);
+      ctx.lineTo(toX(r2), bottom);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#36c';
+    ctx.font = '600 14px Raleway, sans-serif';
+    ctx.fillText('δ', (toX(firstPeak) + toX(shifted)) / 2, top + 10);
+    ctx.fillText('Δ', (toX(firstPeak) + toX(nextPeak)) / 2, top + 28);
+    ctx.beginPath();
+    ctx.moveTo(toX(firstPeak), top + 32);
+    ctx.lineTo(toX(nextPeak), top + 32);
+    ctx.stroke();
+  }
+}
+
+function drawSimulation() {
+  const lines = getLines();
+  drawRings(lines);
+  drawGraph(lines);
+}
+
+
+// Random number with a normal distribution (mean 0, spread 1)
+function randomNormal() {
+  const u = 1 - Math.random();
+  const v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+function takeReading() {
+  if (!lampOn) {
+    messageBox.textContent = 'Switch the lamp on first.';
+    return;
+  }
+  if (filterSelect.value !== 'halpha') {
+    messageBox.textContent = 'Select the Hα filter to isolate the line.';
+    return;
+  }
+  if (readings.length >= 15) {
+    messageBox.textContent = 'Maximum of 15 readings reached. Press Reset.';
+    return;
+  }
+  messageBox.textContent = '';
+
+  const line = getLines()[0];
+
+  // Camera noise: wider lines are harder to measure, so the noise grows with the line width.
+  const noise = 0.12 * line.width / line.fsr + 0.004;
+
+  const spacing = line.spacing * (1 + 0.004 * randomNormal());
+  const shift = (TRUE_SPLITTING / line.fsr + noise * randomNormal()) * spacing;
+  const ratio = shift / spacing;
+
+  readings.push({
+    spacing: spacing,
+    shift: shift,
+    ratio: ratio,
+    splitting: ratio * line.fsr     // delta lambda in pm
+  });
+  showTable();
+}
+
+function showTable() {
+  const body = document.querySelector('#readings-table tbody');
+  let html = '';
+
+  readings.forEach(function (r, i) {
+    html += '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td>' + r.spacing.toFixed(3) + '</td>' +
+      '<td>' + r.shift.toFixed(3) + '</td>' +
+      '<td>' + r.ratio.toFixed(3) + '</td>' +
+      '<td>' + r.splitting.toFixed(2) + '</td>' +
+      '</tr>';
+  });
+
+  body.innerHTML = html;
+  document.getElementById('results').innerHTML = '';
+}
+
+function resultBox(label, value, isMain) {
+  return '<div class="result-box' + (isMain ? ' main' : '') + '">' +
+    '<span>' + label + '</span><b>' + value + '</b></div>';
+}
+
+function calculateAlpha() {
+  const results = document.getElementById('results');
+  const n = readings.length;
+
+  if (n < 2) {
+    results.innerHTML = '<p class="message">Take at least 2 readings first.</p>';
+    return;
+  }
+
+  // mean and standard error of the mean for delta lambda
+  let sum = 0;
+  readings.forEach(function (r) { sum += r.splitting; });
+  const mean = sum / n;
+
+  let squares = 0;
+  readings.forEach(function (r) { squares += (r.splitting - mean) * (r.splitting - mean); });
+  const error = Math.sqrt(squares / (n - 1) / n);
+
+  // delta E = h c delta lambda / lambda^2 (pm converted to nm), then alpha = 4 sqrt(delta E / Ry)
+  const deltaE = HC * (mean / 1000) / (WAVELENGTH * WAVELENGTH);
+  const alpha = 4 * Math.sqrt(deltaE / RYDBERG);
+  const inverseError = (1 / alpha) * 0.5 * error / mean;
+  const difference = (alpha - ALPHA_ACCEPTED) / ALPHA_ACCEPTED * 100;
+
+  results.innerHTML =
+    resultBox('Mean Δλ', mean.toFixed(2) + ' ± ' + error.toFixed(2) + ' pm', false) +
+    resultBox('ΔE', (deltaE * 1e5).toFixed(3) + ' × 10⁻⁵ eV', false) +
+    resultBox('α', (alpha * 1e3).toFixed(4) + ' × 10⁻³', false) +
+    resultBox('1/α', (1 / alpha).toFixed(1) + ' ± ' + inverseError.toFixed(1), true) +
+    resultBox('Difference from 1/137.036', (difference >= 0 ? '+' : '') + difference.toFixed(2) + ' %', false);
+}
+
+
+// Event listeners
+lampButton.addEventListener('click', function () {
+  lampOn = !lampOn;
+  lampButton.textContent = 'Lamp ' + (lampOn ? 'ON' : 'OFF');
+  drawSimulation();
+});
+
+// Changing a setting makes the old readings invalid, so clear them.
+[filterSelect, tempSelect, gapSelect].forEach(function (select) {
+  select.addEventListener('change', function () {
+    readings = [];
+    showTable();
+    drawSimulation();
+  });
+});
+
+document.getElementById('take-button').addEventListener('click', takeReading);
+document.getElementById('calc-button').addEventListener('click', calculateAlpha);
+document.getElementById('reset-button').addEventListener('click', function () {
+  readings = [];
+  messageBox.textContent = '';
+  showTable();
+});
+  </script>
+  <script>
+// Switches between the tabs in the left menu.
+// The current tab is stored in the URL hash (for example index.html#theory).
+
+const sections = ['aim', 'theory', 'pretest', 'procedure', 'simulation', 'posttest', 'references', 'feedback'];
+const menuButton = document.getElementById('menu-button');
+const sideMenu = document.getElementById('side-menu');
+
+function showSection() {
+  let current = location.hash.slice(1);
+  if (!sections.includes(current)) {
+    current = 'aim';
+  }
+
+  sections.forEach(function (id) {
+    document.getElementById(id).hidden = (id !== current);
+    document.querySelector('[data-tab="' + id + '"]').classList.toggle('active', id === current);
+  });
+
+  // close the menu on phones after choosing a tab
+  sideMenu.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  window.scrollTo(0, 0);
+
+  if (current === 'simulation') {
+    drawSimulation();
+  }
+}
+
+menuButton.addEventListener('click', function () {
+  const isOpen = sideMenu.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', isOpen);
+});
+
+window.addEventListener('hashchange', showSection);
+
+// Feedback form (nothing is sent anywhere, it only shows a message)
+document.getElementById('fb-send').addEventListener('click', function () {
+  document.getElementById('fb-thanks').textContent = 'Thank you for your feedback.';
+  document.getElementById('fb-comments').value = '';
+});
+
+showSection();
+  </script>
 </body>
 </html>
+
